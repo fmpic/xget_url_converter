@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="XGet URL Converter - Convert any supported URL to XGet accelerated format for faster downloads">
+  <meta name="keywords" content="xget, url converter, download accelerator, github, huggingface, npm, pypi">
+  <title>XGet URL Converter</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Environment Variables (can be replaced at build time) -->
+  <script>
+    window.ENV = {
+      DEFAULT_BASE_URL: 'https://xget.xi-xu.me'
+    };
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🚀</div>
+        <div class="logo-text">
+          <h1>XGet URL Converter</h1>
+          <p>Accelerate your downloads</p>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </header>
+
+    <!-- Base URL Input -->
+    <div class="card">
+      <label class="card-title" for="baseUrl">Base URL</label>
+      <input type="url" id="baseUrl" class="input-field" placeholder="https://xget.xi-xu.me" autocomplete="off">
+    </div>
+
+    <!-- Source URL Input -->
+    <div class="card">
+      <label class="card-title" for="sourceUrl">URL to Convert</label>
+      <textarea id="sourceUrl" class="input-field large" placeholder="Paste your URL here..." autocomplete="off"
+        spellcheck="false"></textarea>
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorMessage" class="error-message hidden">
+      <span class="error-icon">⚠️</span>
+      <span>This URL is not supported</span>
+    </div>
+
+    <!-- Result Container -->
+    <div id="resultContainer" class="result-container hidden">
+      <div class="result-header">
+        <span class="result-label">Converted URL</span>
+        <span id="platformBadge" class="platform-badge">GitHub</span>
+      </div>
+      <div id="resultUrl" class="result-url"></div>
+      <div class="result-actions">
+        <button id="copyBtn" class="btn btn-primary">
+          <span class="copy-icon">📋</span>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Supported Platforms -->
+    <div class="platforms-section">
+      <h2 class="section-title">
+        <span>📦</span>
+        Supported Platforms
+      </h2>
+      <div id="platformList" class="platform-list">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Powered by <a href="https://github.com/xixu-me/Xget" target="_blank" rel="noopener">XGet</a> • Made with ❤️</p>
+    </footer>
+  </div>
+
+  <!-- App Script -->
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
