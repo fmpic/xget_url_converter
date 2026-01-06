@@ -1,0 +1,1 @@
+Xget URL Converter - Convert any supported URL to [Xget](https://github.com/xixu-me/xget) accelerated format for faster downloads
