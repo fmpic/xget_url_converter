@@ -20,6 +20,18 @@ const TEST_CASES = [
         platform: 'GitHub'
     },
     {
+        name: 'GitHub no https',
+        input: 'github.com/microsoft/vscode/archive/refs/heads/main.zip',
+        expected: `${BASE_URL}/gh/microsoft/vscode/archive/refs/heads/main.zip`,
+        platform: 'GitHub'
+    },
+    {
+        name: 'GitHub http',
+        input: 'http://github.com/microsoft/vscode/archive/refs/heads/main.zip',
+        expected: `${BASE_URL}/gh/microsoft/vscode/archive/refs/heads/main.zip`,
+        platform: 'GitHub'
+    },
+    {
         name: 'GitHub Gist',
         input: 'https://gist.github.com/xixu-me/e2ea9db6b1f143892495f796fef18631/raw/3b8807172ee492d0da3a7e370b0fb88fc97b53e6/Free-ChatGPT-Paid-Plan.md',
         expected: `${BASE_URL}/gist/xixu-me/e2ea9db6b1f143892495f796fef18631/raw/3b8807172ee492d0da3a7e370b0fb88fc97b53e6/Free-ChatGPT-Paid-Plan.md`,
@@ -272,6 +284,12 @@ const TEST_CASES = [
     {
         name: 'Docker Hub - Official',
         input: 'https://registry-1.docker.io/v2/library/nginx/manifests/latest',
+        expected: `${BASE_URL}/cr/docker/v2/library/nginx/manifests/latest`,
+        platform: 'Docker Hub'
+    },
+    {
+        name: 'Docker Hub - Official2',
+        input: 'https://docker.io/v2/library/nginx/manifests/latest',
         expected: `${BASE_URL}/cr/docker/v2/library/nginx/manifests/latest`,
         platform: 'Docker Hub'
     },
